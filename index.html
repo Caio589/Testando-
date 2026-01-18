@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DANBURGER’S - Cardápio Top</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Arial', sans-serif; }
+body { background:#f8f8f8; color:#333; }
+
+header { background:#d32f2f; color:#fff; padding:20px; text-align:center; font-size:2rem; font-weight:bold; }
+.container { width:90%; max-width:1200px; margin:20px auto; background:#fff; border-radius:15px; padding:20px; box-shadow:0 0 15px rgba(0,0,0,0.2); }
+
+h2 { text-align:center; color:#d32f2f; margin-bottom:20px; }
+
+.products { display:flex; flex-wrap:wrap; justify-content:space-around; }
+.product { background:#fff; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.2); margin:10px; width:280px; padding:15px; text-align:center; transition:0.3s; position:relative; }
+.product:hover { transform:scale(1.05); }
+.product img { width:100%; border-radius:10px; margin-bottom:10px; }
+.product h3 { color:#d32f2f; margin-bottom:10px; }
+.product p { margin-bottom:10px; font-weight:bold; }
+.qty-container { display:flex; justify-content:center; align-items:center; margin-bottom:10px; }
+.qty-container button { background:#d32f2f; color:#fff; border:none; padding:5px 10px; border-radius:5px; font-size:1rem; cursor:pointer; margin:0 5px; transition:0.3s; }
+.qty-container button:hover { background:#b71c1c; }
+.qty-container input { width:50px; text-align:center; font-size:1rem; border-radius:5px; border:1px solid #ccc; }
+
+.additionals { margin-top:10px; text-align:left; }
+.additionals label { display:block; margin-bottom:5px; font-size:0.9rem; }
+
+.total { text-align:right; font-size:1.3rem; margin-top:20px; font-weight:bold; }
+.payment { margin-top:20px; }
+.payment label { display:block; margin-bottom:10px; }
+.payment select, .payment input { padding:8px; width:100%; max-width:300px; border-radius:5px; border:1px solid #ccc; margin-bottom:10px; }
+
+button#sendOrder { background:#d32f2f; color:#fff; padding:12px 25px; border:none; border-radius:8px; font-weight:bold; font-size:1rem; cursor:pointer; transition:0.3s; display:block; margin:20px auto; }
+button#sendOrder:hover { background:#b71c1c; }
+
+footer { text-align:center; margin-top:30px; font-size:0.9rem; color:#555; }
+
+@media(max-width:768px){
+  .products { flex-direction:column; align-items:center; }
+}
+</style>
+</head>
+<body>
+
+<header>DANBURGER’S</header>
+
+<div class="container">
+<h2>Cardápio Digital</h2>
+
+<div class="products">
+  <div class="product" data-name="Hambúrguer Clássico" data-price="20">
+    <img src="https://images.unsplash.com/photo-1561758033-08a73b31c5d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400&q=80" alt="Hambúrguer Clássico">
+    <h3>Hambúrguer Clássico</h3>
+    <p>R$ 20</p>
+    <div class="qty-container">
+      <button class="minus">-</button>
+      <input type="number" min="0" value="0" class="qty">
+      <button class="plus">+</button>
+    </div>
+    <div class="additionals">
+      <label><input type="checkbox" class="additional" data-price="2"> Queijo (+R$2)</label>
+      <label><input type="checkbox" class="additional" data-price="3"> Bacon (+R$3)</label>
+    </div>
+  </div>
+
+  <div class="product" data-name="Cheeseburger" data-price="25">
+    <img src="https://images.unsplash.com/photo-1603075531887-3d253cf4e7d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400&q=80" alt="Cheeseburger">
+    <h3>Cheeseburger</h3>
+    <p>R$ 25</p>
+    <div class="qty-container">
+      <button class="minus">-</button>
+      <input type="number" min="0" value="0" class="qty">
+      <button class="plus">+</button>
+    </div>
+    <div class="additionals">
+      <label><input type="checkbox" class="additional" data-price="2"> Queijo (+R$2)</label>
+      <label><input type="checkbox" class="additional" data-price="3"> Bacon (+R$3)</label>
+    </div>
+  </div>
+
+  <div class="product" data-name="Bacon Burger" data-price="30">
+    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400&q=80" alt="Bacon Burger">
+    <h3>Bacon Burger</h3>
+    <p>R$ 30</p>
+    <div class="qty-container">
+      <button class="minus">-</button>
+      <input type="number" min="0" value="0" class="qty">
+      <button class="plus">+</button>
+    </div>
+    <div class="additionals">
+      <label><input type="checkbox" class="additional" data-price="2"> Queijo (+R$2)</label>
+      <label><input type="checkbox" class="additional" data-price="3"> Bacon (+R$3)</label>
+    </div>
+  </div>
+</div>
+
+<div class="payment">
+  <label>Opção de Entrega:
+    <select id="deliveryOption">
+      <option value="0">Retirar no local</option>
+      <option value="5">Entrega (+R$5)</option>
+    </select>
+  </label>
+  <label>Forma de Pagamento:
+    <select id="paymentMethod">
+      <option value="pix">Pix</option>
+      <option value="cartao">Cartão</option>
+      <option value="dinheiro">Dinheiro</option>
+    </select>
+  </label>
+  <label id="trocoLabel" style="display:none;">Valor em Dinheiro: R$ <input type="number" id="dinheiroValor" min="0" value="0"></label>
+</div>
+
+<div class="total">Total: R$ <span id="total">0</span></div>
+
+<button id="sendOrder">Enviar Pedido via WhatsApp</button>
+
+</div>
+
+<footer>&copy; 2026 DANBURGER’S</footer>
+
+<script>
+// Variáveis
+const products = document.querySelectorAll('.product');
+const totalSpan = document.getElementById('total');
+const paymentMethod = document.getElementById('paymentMethod');
+const trocoLabel = document.getElementById('trocoLabel');
+const dinheiroValor = document.getElementById('dinheiroValor');
+const sendOrderBtn = document.getElementById('sendOrder');
+const deliveryOption = document.getElementById('deliveryOption');
+
+// Função de atualização de total
+function updateTotal(){
+  let total = 0;
+  products.forEach(prod => {
+    const qty = parseInt(prod.querySelector('.qty').value) || 0;
+    const price = parseFloat(prod.dataset.price);
+    let subtotal = qty * price;
+    prod.querySelectorAll('.additional').forEach(add => {
+      if(add.checked) subtotal += parseFloat(add.dataset.price) * qty;
+    });
+    total += subtotal;
+  });
+  total += parseFloat(deliveryOption.value);
+  totalSpan.textContent = total.toFixed(2);
+}
+
+// Eventos quantidade
+products.forEach(prod => {
+  const minus = prod.querySelector('.minus');
+  const plus = prod.querySelector('.plus');
+  const qtyInput = prod.querySelector('.qty');
+  minus.addEventListener('click', () => { qtyInput.value = Math.max(0, parseInt(qtyInput.value)-1); updateTotal(); });
+  plus.addEventListener('click', () => { qtyInput.value = parseInt(qtyInput.value)+1; updateTotal(); });
+  qtyInput.addEventListener('input', updateTotal);
+  prod.querySelectorAll('.additional').forEach(add => add.addEventListener('change', updateTotal));
+});
+
+// Troco
+paymentMethod.addEventListener('change', () => {
+  trocoLabel.style.display = paymentMethod.value === 'dinheiro' ? 'block' : 'none';
+});
+
+// Enviar pedido via WhatsApp
+sendOrderBtn.addEventListener('click', () => {
+  let message = "Pedido DANBURGER’S:\n";
+  products.forEach(prod => {
+    const qty = parseInt(prod.querySelector('.qty').value) || 0;
+    if(qty > 0){
+      let name = prod.dataset.name;
+      let subtotal = qty * parseFloat(prod.dataset.price);
+      let additionalsText = '';
+      prod.querySelectorAll('.additional').forEach(add => {
+        if(add.checked){
+          subtotal += parseFloat(add.dataset.price) * qty;
+          additionalsText += ` +${add.parentNode.textContent}`;
+        }
+      });
+      message += `${name} x${qty}${additionalsText} - R$ ${subtotal.toFixed(2)}\n`;
+    }
+  });
+  const deliveryText = deliveryOption.value == "5" ? "Entrega (+R$5)" : "Retirar no local";
+  message += `Opção: ${deliveryText}\n`;
+  message += `Total: R$ ${totalSpan.textContent}\n`;
+  message += `Pagamento: ${paymentMethod.options[paymentMethod.selectedIndex].text}\n`;
+  if(paymentMethod.value === 'dinheiro'){
+    const dinheiro = parseFloat(dinheiroValor.value) || 0;
+    const troco = dinheiro - parseFloat(totalSpan.textContent);
+    message += `Valor em Dinheiro: R$ ${dinheiro.toFixed(2)}\n`;
+    message += `Troco: R$ ${troco.toFixed(2)}\n`;
+  }
+  const whatsappNumber = "55SEUNUMERODOWHATSAPP"; // Substitua pelo número da lanchonete
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  window.open(whatsappLink, '_blank');
+});
+
+// Inicializa total
+updateTotal();
+</script>
+
+</body>
+</html>
